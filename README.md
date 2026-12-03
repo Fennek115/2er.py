@@ -57,6 +57,9 @@ go build -o doser doser.go
 
 # Simulate distributed traffic (jitter 0–500ms per goroutine)
 ./doser -t 300 -dur 60 -ua -bust -jitter 500 -g 'https://my-site'
+
+# Full realistic attack — all evasion techniques, 2 minutes sustained
+./doser -t 500 -dur 120 -ua -bust -xff -jitter 300 -all-codes -g 'https://my-site'
 ```
 
 See `GUIA-doser.md` for the full testing methodology and WAF hardening guide.
