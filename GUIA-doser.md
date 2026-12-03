@@ -62,7 +62,16 @@ requests y req/s en tiempo real. Los workers no tocan stdout.
 
 ### Señales y contexto
 SIGINT / SIGTERM cancelan el contexto, los workers drenan y el programa
-muestra las estadísticas finales.
+muestra las estadísticas finales:
+
+```
+Done in 10.6s — 8629 requests (811 req/s)  net-errors: 0
+HTTP codes: 429×2922
+```
+
+`net-errors` = errores de red/timeout, distintos de los códigos HTTP.
+La línea `HTTP codes` aparece solo si hubo respuestas no-200 — te dice
+exactamente cuántos de cada código recibiste, no solo que "alguna vez apareció un 429".
 
 ---
 
